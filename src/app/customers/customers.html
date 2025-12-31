@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <h2>Liste des Customers</h2>
+
+  <div *ngIf="customers().length > 0; else noCustomers">
+    <table class="table table-striped">
+      <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let c of customers()">
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.email }}</td>
+        <td>
+          <button class="btn btn-success" (click)="getOrders(c)">Orders</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noCustomers>
+    <div class="alert alert-warning">Aucun client trouvé.</div>
+  </ng-template>
+</div>

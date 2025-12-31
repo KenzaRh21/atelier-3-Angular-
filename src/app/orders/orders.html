@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <h2>Liste des orders</h2>
+
+  <div>
+    <table class="table" *ngIf="orders && orders._embedded.products.length > 0">
+      <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Customer ID</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let o of orders._embedded.products">
+        <td>{{ o.id }}</td>
+        <td>{{ o.createdAt | date:'dd/MM/yyyy' }}</td>
+        <td>{{ o.status }}</td>
+        <td>{{ o.customerId }}</td>
+        <td>
+          <button class="btn btn-success" (click)="getOrdersDetails(o)">Orders details</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!orders || orders._embedded.products.length === 0" class="alert alert-warning">
+    Aucun produit trouvé.
+  </div>
+</div>

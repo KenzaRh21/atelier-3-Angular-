@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h2>Liste des Produits</h2>
+
+
+
+  <div *ngIf="products().length > 0; else noProducts">
+    <table class="table table-striped">
+      <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Prix</th>
+        <th>Quantité</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let p of products()">
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.price | number:'1.2-2' }}</td>
+        <td>{{ p.quantity }}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noProducts>
+    <div class="alert alert-warning">Aucun produit trouvé.</div>
+  </ng-template>
+</div>
